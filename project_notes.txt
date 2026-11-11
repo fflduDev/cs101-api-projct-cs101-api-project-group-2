@@ -1,17 +1,28 @@
-API TESTS
-Test 1: Valid Request
-Search: format = geojson
+FOR TEST ONE 
 Status: 200
-Result: 
-Test2 2: Different Valid Request
-Search: Luke
+Content-Type: application/json; charset=utf-8
+{"type":"FeatureCollection","metadata":{"generated":1794428611000,"url":"https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&minmagnitude=6&limit=5","title":"USGS Earthquakes","status":200,"api":"2.8.4","limit":5,"offset":1},"features":[{"type":"Feature","properties":{"mag":6.4,"place":"30 km WSW of Lata, Solomon Islands","time":1794195299466,"updated":1794282147855,"tz":null,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/us7000tx16","detail":"https://earthquake.usgs.gov/fd
+ result: Status 200, with earthquake data showing earthquakes of magnitude 6 or higher.
+
+FOR TEST TWO
+Request:
+/fdsnws/event/1/query?format=geojson&amp;minmagnitude=hello&amp;limit=5
+
+Request Submitted:
+2026-11-11T20:26:27+00:00
+
+Service version:
+2.8.4
+result: The API returned an error response or an error message because magnitude should be a number.
+
+FOR TEST THREE
 Status: 200
-Result: returned different matching people
-Test 3: No matching results
-Search: zzz
-Status: 200
-Result: returned empty result
-Test 4: Invalid URL
-Search: https://swapi.dev/api/people/9999/
-Status: 404
-Result: Invalid resrouce
+Content-Type: text/html; charset=UTF-8
+<!DOCTYPE html>
+<html>
+<head>
+  <title>API Documentation - Earthquake Catalog</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet icon" href="/theme/site/earthquake/index.css"/><meta name="description" content="USGS Earthquake Hazards Program, responsible for monitoring, reporting, and researching earthquakes and earthquake hazards"/><meta name="keywords" content="aftershock,earthquake,epicenter,fault,foreshock,geologi
+The server returned an HTML API documentation page instead of earthquake data. Even though the status was 200, the request did not return the expected JSON response.
