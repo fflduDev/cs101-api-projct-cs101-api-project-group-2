@@ -1,3 +1,9 @@
+CHECKPOINT 1:
+Teammates: Carly, Ava
+Chosen API: USGS Earthquakes
+Key: No
+
+
 FOR TEST ONE 
 Status: 200
 Content-Type: application/json; charset=utf-8
