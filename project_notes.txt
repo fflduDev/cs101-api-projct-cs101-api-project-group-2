@@ -1,8 +1,8 @@
 API TESTS
 Test 1: Valid Request
-Search: Sky
+Search: format = geojson
 Status: 200
-Result: returned matching people
+Result: 
 Test2 2: Different Valid Request
 Search: Luke
 Status: 200
