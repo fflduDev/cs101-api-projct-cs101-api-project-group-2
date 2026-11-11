@@ -1,1 +1,17 @@
-
+API TESTS
+Test 1: Valid Request
+Search: Sky
+Status: 200
+Result: returned matching people
+Test2 2: Different Valid Request
+Search: Luke
+Status: 200
+Result: returned different matching people
+Test 3: No matching results
+Search: zzz
+Status: 200
+Result: returned empty result
+Test 4: Invalid URL
+Search: https://swapi.dev/api/people/9999/
+Status: 404
+Result: Invalid resrouce
