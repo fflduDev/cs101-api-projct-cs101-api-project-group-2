@@ -32,3 +32,11 @@ Content-Type: text/html; charset=UTF-8
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <link rel="stylesheet icon" href="/theme/site/earthquake/index.css"/><meta name="description" content="USGS Earthquake Hazards Program, responsible for monitoring, reporting, and researching earthquakes and earthquake hazards"/><meta name="keywords" content="aftershock,earthquake,epicenter,fault,foreshock,geologi
 The server returned an HTML API documentation page instead of earthquake data. Even though the status was 200, the request did not return the expected JSON response.
+
+CHECKPOINT 2:
+- Menu system, helpers, and data fetch: [Ava]
+- Option 1 (Show total count): [Ava]
+- Option 2 (List all items): [Ava]
+- Option 3 (Search by keyword): [Carly]
+- Option 4 (Filter by category): [Carly]
+- Option 5 (Show highest/lowest stat): [Carly]
