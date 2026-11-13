@@ -18,3 +18,11 @@ def main():
     print(response.text)
 
 main()
+
+
+def show_menu():
+    print("menu test")
+
+def main():
+    if __name__ == "__main__":
+        main()
