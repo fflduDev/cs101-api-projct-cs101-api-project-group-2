@@ -1,51 +1,48 @@
-
+import json
 import requests
 
 EARTHQUAKE_URL = "https://earthquake.usgs.gov/fdsnws/event/1/query"
+
+OPTIONS = [
+    "Show total number of earthquakes",
+    "List all earthquake locations/titles",
+    "Search earthquakes by keyword",
+    "Filter earthquakes by magnitude or alert",
+    "Show strongest/weakest earthquake",
+]
+
 
 def get_data():
     """Request earthquake data and return the response."""
     params = {
         "format": "geojson",
         "minmagnitude": 6,
-        "limit": 5
+        "limit": 5,
     }
     return requests.get(EARTHQUAKE_URL, params=params)
 
-def main():
+
+def look_at_raw_data():
+    """Retrieve the data and take a first look at it."""
     response = get_data()
     print("Status:", response.status_code)
-    print(response.text)
+    print("Characters of text:", len(response.text))
+    print(response.text[:1000])
 
+    data = response.json()
+    print("The top level is a", type(data))
+    if type(data) == dict:
+        print("Top-level keys:", list(data.keys()))
+    elif type(data) == list:
+        print("Number of items:", len(data))
 
-def show_menu():
-    print("menu test")
+    print(json.dumps(data, indent=2)[:2000])
 
-def main():
-    if __name__ == "__main__":
-        main()
-
-def search_by_keyword(response):
-    # Assigned to: [Carly]
-    print("[stub] Search by keyword - not implemented yet.")
-
-import json
-import requests
-
-API_URL = "https://your-api-url-here"  # Keep your Checkpoint 1 URL
-
-OPTIONS = [
-    "Show total number of items",
-    "List all names/titles",
-    "Search by keyword",
-    "Filter by category",
-    "Show highest/lowest stat",
-]
 
 def show_menu():
     """Display the main menu banner and numbered options."""
     print("\n" + "=" * 40)
-    print("       YOUR PROJECT TITLE MENU")
+    print("         EARTHQUAKE DATA MENU")
     print("=" * 40)
     for i, option in enumerate(OPTIONS, start=1):
         print(f"{i}. {option}")
@@ -74,33 +71,35 @@ def confirm_quit():
     answer = input("Are you sure you want to quit? (y/n): ").strip().lower()
     return answer in ("y", "yes")
 
+
 def show_count(response):
-    # Owner: [Ava]
-    print("[stub] Will show total count of items.")
+    # Owner: Ava
+    print("[stub] Will show total count of earthquakes.")
 
 
 def list_all(response):
-    # Owner: [Ava]
-    print("[stub] Will list all names/titles.")
+    # Owner: Ava
+    print("[stub] Will list all earthquake locations/titles.")
 
 
 def search_items(response):
-    # Owner: [Carly]
-    print("[stub] Will search items by keyword.")
+    # Owner: Carly
+    print("[stub] Will search earthquakes by keyword.")
 
 
 def filter_items(response):
-    # Owner: [Carly]
-    print("[stub] Will filter items by category.")
+    # Owner: Carly
+    print("[stub] Will filter earthquakes by category/magnitude.")
 
 
 def show_extremes(response):
-    # Owner: [Carly]
-    print("[stub] Will show highest/lowest stat.")
+    # Owner: Carly
+    print("[stub] Will show strongest/weakest earthquake.")
 
 
 def main():
-    response = get_data()  # Your existing Checkpoint 1 fetch function
+    look_at_raw_data()
+    response = get_data()
 
     while True:
         show_menu()
