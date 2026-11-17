@@ -67,35 +67,30 @@ def outline(value, indent=0, max_depth=4):
 
 
 def explore(data):
-    """Explore the earthquake data one level at a time."""
-
-    describe(data, "data")
+    print(type(data))
     print(data.keys())
 
     earthquakes = data["features"]
-    describe(earthquakes, "earthquakes")
-    print("Number of earthquakes:", len(earthquakes))
-
-    peek(earthquakes, 1)
+    print(type(earthquakes))
+    print(len(earthquakes))
 
     first = earthquakes[0]
-    describe(first, "first earthquake")
+    print(type(first))
     print(first.keys())
 
     properties = first["properties"]
-    describe(properties, "properties")
+    print(type(properties))
     print(properties.keys())
 
-    print("Magnitude:", properties["mag"])
-    print("Location:", properties["place"])
-    print("Time:", properties["time"])
-    print("Title:", properties["title"])
+    print(properties["mag"])
+    print(properties["place"])
+    print(properties["time"])
 
     geometry = first["geometry"]
-    describe(geometry, "geometry")
+    print(type(geometry))
+    print(geometry.keys())
 
-    print("Coordinates:", geometry["coordinates"])
-
+    print(geometry["coordinates"])
 
 def main():
     data = get_raw_data()
