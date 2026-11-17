@@ -64,3 +64,6 @@ contains.
 len(data["features"]), 
 6. Note anything odd: numbers inside quotes, dates used as keys, null values, empty
 lists
+
+Checkpoint 3:
+
