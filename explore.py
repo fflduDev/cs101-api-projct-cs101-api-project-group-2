@@ -1,103 +1,54 @@
 
 import requests
-import json
 
 QUAKE_URL = "https://earthquake.usgs.gov/fdsnws/event/1/query"
 
 
-def get_raw_data():
-    """Request earthquake data and return it as Python data."""
-    response = requests.get(QUAKE_URL, params={
-        "format": "geojson",
-        "limit": 10
-    })
-    print("Status:", response.status_code)
+def get_json(url, params=None):
+    """Request any URL and return its data, or None on failure."""
+    response = requests.get(url, params=params)
+
+    if response.status_code != 200:
+        print("Request failed with status", response.status_code)
+        return None
+
     return response.json()
 
 
-def describe(value, label="value"):
-    """Print what a piece of data is and what is inside it."""
-    kind = type(value).__name__
+def get_earthquakes(params):
+    """Get earthquake data from the USGS API."""
+    return get_json(QUAKE_URL, params)
 
-    if isinstance(value, dict):
-        print(f"{label}: dict with {len(value)} keys: {list(value.keys())}")
-    elif isinstance(value, list):
-        print(f"{label}: list with {len(value)} items")
-    else:
-        print(f"{label}: {kind} = {value}")
-
-
-def pretty(value, limit=1500):
-    """Print data as indented JSON."""
-    text = json.dumps(value, indent=2)
-    print(text[:limit])
-
-    if len(text) > limit:
-        print(f"... ({len(text) - limit} more characters)")
-
-
-def peek(items, count=2):
-    """Print the first few items of a list."""
-    for item in items[:count]:
-        pretty(item, 600)
-        print("-----")
-
-
-def outline(value, indent=0, max_depth=4):
-    """Print the shape of nested data."""
-    pad = " " * indent
-
-    if indent > max_depth:
-        print(pad + "...")
-    elif isinstance(value, dict):
-        for key, item in value.items():
-            print(f"{pad}{key}: {type(item).__name__}")
-
-            if isinstance(item, (dict, list)):
-                outline(item, indent + 1, max_depth)
-
-    elif isinstance(value, list):
-        if len(value) == 0:
-            print(pad + "(empty list)")
-        else:
-            print(f"{pad}[0] of {len(value)}: {type(value[0]).__name__}")
-
-            if isinstance(value[0], (dict, list)):
-                outline(value[0], indent + 1, max_depth)
-
-
-def explore(data):
-    print(type(data))
-    print(data.keys())
-
-    earthquakes = data["features"]
-    print(type(earthquakes))
-    print(len(earthquakes))
-
-    first = earthquakes[0]
-    print(type(first))
-    print(first.keys())
-
-    properties = first["properties"]
-    print(type(properties))
-    print(properties.keys())
-
-    print(properties["mag"])
-    print(properties["place"])
-    print(properties["time"])
-
-    geometry = first["geometry"]
-    print(type(geometry))
-    print(geometry.keys())
-
-    print(geometry["coordinates"])
 
 def main():
-    data = get_raw_data()
-    outline(data)
-    explore(data)
+
+    # Request 1: Get the 10 most recent earthquakes
+    params1 = {
+        "format": "geojson",
+        "limit": 10
+    }
+
+    data1 = get_earthquakes(params1)
+
+    # Request 2: Get 5 earthquakes with magnitude 4 or higher
+    params2 = {
+        "format": "geojson",
+        "limit": 5,
+        "minmagnitude": 4
+    }
+
+    data2 = get_earthquakes(params2)
+
+    # Display results from first request
+    if data1 is not None:
+        print("First request successful!")
+        print("Earthquakes found:", len(data1["features"]))
+
+    # Display results from second request
+    if data2 is not None:
+        print("Second request successful!")
+        print("Earthquakes found:", len(data2["features"]))
 
 
-main()
-
-
+if __name__ == "__main__":
+    main()
