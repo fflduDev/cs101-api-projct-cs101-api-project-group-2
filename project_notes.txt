@@ -40,3 +40,27 @@ CHECKPOINT 2:
 - Option 3 (Search by keyword): [Carly]
 - Option 4 (Filter by category): [Carly]
 - Option 5 (Show highest/lowest stat): [Carly]
+
+1. How many characters of text does your API return? Why would printing all of it be a bad
+idea?
+4309, it would be too much information to process and read. 
+2. Is the top level a dictionary or a list? If it is a dictionary, list its top-level keys.
+Dictionary, type, metadata, features, bbox
+3. Find the list that holds the “many things”: the characters, earthquakes, forecast
+periods, asteroids or prices. Which key holds it, and how many items does it contain?
+The list is under features, the key is data["features"] and it has 5 items. 
+4. Copy one item from that list out of the indented printout into your notes. List the keys it
+contains.
+"metadata": {
+    "generated": 1794598034000,
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&minmagnitude=6&limit=5",
+    "title": "USGS Earthquakes",
+    "status": 200,
+    "api": "2.8.4",
+    "limit": 5,
+    "offset": 1
+  },
+5. For each menu option, write down which key or keys you think hold its data
+len(data["features"]), 
+6. Note anything odd: numbers inside quotes, dates used as keys, null values, empty
+lists
