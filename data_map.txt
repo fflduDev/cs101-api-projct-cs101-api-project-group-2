@@ -1,0 +1,11 @@
+data -> dict
+
+data["features"] -> list of earthquakes
+
+data["features"][i]["properties"]["mag"] -> earthquake magnitude
+
+data["features"][i]["properties"]["place"] -> earthquake location
+
+data["features"][i]["properties"]["time"] -> earthquake timestamp
+
+data["features"][i]["geometry"]["coordinates"] -> list of longitude, latitude, and depth
