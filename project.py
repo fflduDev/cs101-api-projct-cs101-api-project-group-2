@@ -1,5 +1,5 @@
-import json
 import requests
+from file_utils import log_activity, read_log, clear_log
 
 EARTHQUAKE_URL = "https://earthquake.usgs.gov/fdsnws/event/1/query"
 
@@ -9,34 +9,21 @@ OPTIONS = [
     "Search earthquakes by keyword",
     "Filter earthquakes by magnitude or alert",
     "Show strongest/weakest earthquake",
+    "View activity log",
+    "Clear activity log",
 ]
 
 
 def get_data():
-    """Request earthquake data and return the response."""
+    """Request earthquake data and return it as a Python dictionary."""
     params = {
         "format": "geojson",
         "minmagnitude": 6,
         "limit": 5,
     }
-    return requests.get(EARTHQUAKE_URL, params=params)
-
-
-def look_at_raw_data():
-    """Retrieve the data and take a first look at it."""
-    response = get_data()
-    print("Status:", response.status_code)
-    print("Characters of text:", len(response.text))
-    print(response.text[:1000])
-
+    response = requests.get(EARTHQUAKE_URL, params=params)
     data = response.json()
-    print("The top level is a", type(data))
-    if type(data) == dict:
-        print("Top-level keys:", list(data.keys()))
-    elif type(data) == list:
-        print("Number of items:", len(data))
-
-    print(json.dumps(data, indent=2)[:2000])
+    return data
 
 
 def show_menu():
@@ -51,13 +38,14 @@ def show_menu():
 
 
 def get_choice():
-    """Prompt the user until they enter a valid menu number."""
+    """Prompt the user until they enter a valid menu number, logging invalid entries."""
     while True:
         raw = input(f"Enter choice (0-{len(OPTIONS)}): ").strip()
         if raw.isdigit():
             choice = int(raw)
             if 0 <= choice <= len(OPTIONS):
                 return choice
+        log_activity("Invalid choice: " + raw)
         print(f"Invalid input. Please enter a number between 0 and {len(OPTIONS)}.")
 
 
@@ -84,7 +72,9 @@ def list_all(response):
 
 def search_items(response):
     # Owner: Carly
-    print("[stub] Will search earthquakes by keyword.")
+    keyword = input("Enter keyword to search: ").strip()
+    log_activity("Searched earthquakes for: " + keyword)
+    print(f"[stub] Will search earthquakes for keyword: {keyword}")
 
 
 def filter_items(response):
@@ -98,8 +88,8 @@ def show_extremes(response):
 
 
 def main():
-    look_at_raw_data()
-    response = get_data()
+    data = get_data()
+    log_activity("Program started")
 
     while True:
         show_menu()
@@ -107,23 +97,42 @@ def main():
 
         if choice == 0:
             if confirm_quit():
+                log_activity("Program ended")
                 print("Goodbye!")
                 break
+            else:
+                log_activity("Cancelled quit")
         elif choice == 1:
-            show_count(response)
+            log_activity("Option 1: Show total number of earthquakes")
+            show_count(data)
             pause()
         elif choice == 2:
-            list_all(response)
+            log_activity("Option 2: List all earthquake locations/titles")
+            list_all(data)
             pause()
         elif choice == 3:
-            search_items(response)
+            log_activity("Option 3: Search earthquakes by keyword")
+            search_items(data)
             pause()
         elif choice == 4:
-            filter_items(response)
+            log_activity("Option 4: Filter earthquakes by magnitude or alert")
+            filter_items(data)
             pause()
         elif choice == 5:
-            show_extremes(response)
+            log_activity("Option 5: Show strongest/weakest earthquake")
+            show_extremes(data)
+            pause()
+        elif choice == 6:
+            log_activity("Viewed the log")
+            print("\n--- Activity Log ---")
+            print(read_log())
+            pause()
+        elif choice == 7:
+            clear_log()
+            log_activity("Cleared the log")
+            print("Log cleared.")
             pause()
 
 
-main()
+if __name__ == "__main__":
+    main()
