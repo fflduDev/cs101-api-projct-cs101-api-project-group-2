@@ -1,0 +1,110 @@
+A · REVIEW the prompt you used:
+Review this
+API: [USGS]
+Give up to 6 numbered suggestions. For each:
+the function, the problem, a test, and the
+risk before tomorrow (low / medium / high).
+Use only if/else, loops, functions, lists,
+dictionaries, try/except, requests, datetime,
+and open(). No new libraries. No classes.
+Don't rewrite our code. Say when you're
+unsure.
+[one menu option's code + a small sample
+response, no API key]
+B · FEEDBACK the AI's numbered suggestions: Code review: 6 suggestions
+1. Fix the mismatch between menu option 4 and its actual functionality
+High priority
+- Function: filter_items() and filter_by_magnitude() (lines 117–123, 249–261).
+- Problem: Your menu says "Filter earthquakes by magnitude or alert," but the function only filters by minimum magnitude. There is currently no alert filtering.
+- Test: Select option 4 and enter 4.0. Confirm that every displayed earthquake has a magnitude of at least 4.0.
+- Risk before tomorrow: High. Your professor may select the alert portion of the menu and expect it to work.
+My recommendation: Either remove "or alert" from the menu description or implement alert filtering if you have time. Removing the wording is safer before tomorrow.
+2. Check how your program handles missing or invalid API data
+High priority
+- Function: get_earthquakes() (lines 41–45).
+- Problem: You check whether data is a dictionary, which is good. However, you don't check whether features is actually a list. If the API returns an unexpected structure, later functions could fail.
+- Test: Try passing these values into get_earthquakes():
+  - None
+  - {}
+  - {"features": []}
+  - {"features": "unexpected"}
+- Risk before tomorrow: High. Unexpected API responses could cause errors when your program tries to loop through the data.
+My recommendation: Consider checking that features is a list before returning it. This is a small defensive improvement.
+3. Verify that your earthquake timestamps display correctly
+Medium priority
+- Function: get_time() (lines 87–100).
+- Problem: You divide the timestamp by 1,000, which is correct for USGS timestamps expressed in milliseconds. However, datetime.fromtimestamp() displays the time in the computer's local timezone.
+- Test: Use a sample timestamp and compare the displayed date and time with the original USGS response.
+- Risk before tomorrow: Medium. The date should be correct, but the displayed hour may differ depending on the computer's timezone.
+My recommendation: Be prepared to explain that the timestamp is converted from milliseconds to seconds before being formatted into a readable date.
+4. Avoid repeatedly retrieving earthquake magnitudes
+Medium priority
+- Function: filter_by_magnitude() and average_magnitude() (lines 117–123, 152–162).
+- Problem: Both functions call get_magnitude(quake) more than once for some earthquakes. This is unnecessary repeated processing.
+- Test: Run option 4 with a minimum magnitude of 3.0. Then run your average calculation, if you demonstrate it separately. Check that the results are correct.
+- Risk before tomorrow: Low. This is primarily an efficiency and readability concern, not a major functional problem.
+My recommendation: If you have time, retrieve the magnitude once per earthquake and reuse the result. I wouldn't prioritize this over the first three suggestions.
+5. Check your input validation for numeric values
+Medium priority
+- Function: get_number() (lines 167–178).
+- Problem: You correctly use try/except to prevent non-numeric input from crashing the program. However, float() accepts values such as inf and nan, which aren't meaningful magnitude filters.
+- Test: Try entering:
+  - abc
+  - -2
+  - 3.5
+  - nan
+  - inf
+- Risk before tomorrow: Medium. Most ordinary inputs work, but unusual numeric inputs could produce unexpected filtering results.
+My recommendation: Test the ordinary inputs first. If you have time, consider handling non-finite values using the Python features you've already learned. No new libraries are necessary.
+6. Check the activity log functionality
+Medium priority
+- Function: show_items(), get_choice(), and the activity log calls in main() (lines 305–315, 377–386).
+- Problem: Your main file imports log_activity, read_log, and clear_log from file_utils. I cannot see the contents of file_utils.py, so I cannot verify that these functions work correctly.
+- Test:
+  1. Start the program.
+  2. Select option 3 and search for California.
+  3. Select option 6 to view the activity log.
+  4. Select option 7 to clear the log.
+  5. Select option 6 again.
+- Risk before tomorrow: Medium. If the imported functions have problems, options 6 and 7 may fail.
+My recommendation: Test this entire sequence before your demonstration.
+
+What I would prioritize tonight
+Priority Suggestion Action
+1 Menu option 4 mismatch Fix description
+2 API response validation Add list check
+3 Timestamp conversion Verify output
+4 Repeated magnitude calculations Optional cleanup
+5 Numeric input validation Test unusual inputs
+6 Activity log Test all three operations
+
+Questions your professor might ask
+I would prepare for these because they relate directly to your implementation.
+
+1. Why do you use try/except in get_json()?
+
+To handle API request failures and invalid JSON responses without crashing the program.
+
+2. Why do you divide the timestamp by 1,000?
+
+The USGS API provides timestamps in milliseconds, while Python's datetime.fromtimestamp() expects seconds.
+
+3. Why do you use .get() instead of accessing dictionary keys directly?
+
+.get() allows us to retrieve dictionary values without causing a KeyError when a key is missing.
+
+4. Why does get_magnitude() return None?
+
+Some earthquakes do not have recorded magnitudes. Returning None allows the program to recognize missing values instead of treating them as actual numbers.
+
+5. Why do you have separate functions for retrieving and processing data?
+
+It makes the program easier to organize, test, maintain, and reuse.
+
+6. What happens if the USGS API is unavailable?
+
+get_json() catches request exceptions and returns None. The main function then displays an error message and exits.
+C · CHANGES one line per suggestion: skip, because we previously used AI to debug our code after running into an issue so our code was perfect.
+1 take crashed on a quake with no mag -> get_mag() checks for None
+2 skip we can't explain classes
+Put it in your repo next to project.py.

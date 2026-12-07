@@ -1,2 +1,14 @@
 2026-12-07 17:12:52 | Cleared the log
 2026-12-07 17:12:55 | Invalid choice: 
+
+2026-12-07 17:08:09 | Option 4: Filter earthquakes by magnitude or alert
+2026-12-07 17:09:29 | Option 1: Show total number of earthquakes
+2026-12-07 17:09:39 | Option 5: Show strongest/weakest earthquake
+2026-12-07 17:16:59 | Program started
+2026-12-07 17:17:00 | Option 2: List all earthquake locations/titles
+2026-12-07 17:17:01 | Option 4: Filter earthquakes by magnitude or alert
+2026-12-07 17:17:02 | Filtered earthquakes by minimum magnitude: 5.0
+2026-12-07 17:17:04 | Invalid choice: 
+2026-12-07 17:17:04 | Viewed the log
+2026-12-07 17:29:55 | Invalid choice: clear
+2026-12-07 17:29:59 | Program ended
