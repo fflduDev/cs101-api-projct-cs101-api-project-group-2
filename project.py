@@ -1,11 +1,6 @@
-<<<<<<< HEAD
-import requests
-from file_utils import log_activity, read_log, clear_log
-=======
-
 import requests
 from datetime import datetime
->>>>>>> 4564e4a027f4bb8aff688fed759c6cc19b8ba273
+from file_utils import log_activity, read_log, clear_log
 
 EARTHQUAKE_URL = "https://earthquake.usgs.gov/fdsnws/event/1/query"
 
@@ -13,28 +8,10 @@ OPTIONS = [
     "Show total number of earthquakes",
     "List all earthquake locations/titles",
     "Search earthquakes by keyword",
-<<<<<<< HEAD
     "Filter earthquakes by magnitude or alert",
     "Show strongest/weakest earthquake",
     "View activity log",
     "Clear activity log",
-]
-
-
-def get_data():
-    """Request earthquake data and return it as a Python dictionary."""
-    params = {
-        "format": "geojson",
-        "minmagnitude": 6,
-        "limit": 5,
-    }
-    response = requests.get(EARTHQUAKE_URL, params=params)
-    data = response.json()
-    return data
-=======
-    "Filter earthquakes by magnitude",
-    "Show strongest/weakest earthquake (magnitude 6+)",
-    "Show average earthquake magnitude",
 ]
 
 
@@ -43,7 +20,7 @@ def get_data():
 def get_json(url, params=None):
     """Request data from a URL and return JSON."""
     try:
-        response = requests.get(url, params=params)
+        response = requests.get(url, params=params, timeout=10)
         response.raise_for_status()
         return response.json()
     except requests.RequestException as error:
@@ -60,7 +37,6 @@ def get_data(params):
 
 
 # PARSING FUNCTIONS
->>>>>>> 4564e4a027f4bb8aff688fed759c6cc19b8ba273
 
 def get_earthquakes(data):
     """Return the list of earthquakes."""
@@ -239,7 +215,6 @@ def format_earthquake(quake):
 
 def show_count(data):
     # Owner: Ava
-    earthquakes = get_earthquakes(data)
     count = count_earthquakes(data)
     print("Total earthquakes:", count)
 
@@ -259,6 +234,7 @@ def list_all(data):
 def search_items(data):
     # Owner: Carly
     keyword = get_keyword()
+    log_activity("Searched earthquakes for: " + keyword)
     matches = search_by_place(data, keyword)
 
     if not matches:
@@ -273,6 +249,7 @@ def search_items(data):
 def filter_items(data):
     # Owner: Carly
     minimum = get_number("Enter minimum magnitude: ")
+    log_activity("Filtered earthquakes by minimum magnitude: " + str(minimum))
     matches = filter_by_magnitude(data, minimum)
 
     if not matches:
@@ -286,11 +263,10 @@ def filter_items(data):
 
 def show_extremes(data):
     # Owner: Carly
-    earthquakes = get_earthquakes(data)
     biggest = find_biggest(data)
     smallest = find_smallest(data)
 
-    if not earthquakes or biggest is None or smallest is None:
+    if biggest is None or smallest is None:
         print("No earthquakes with recorded magnitudes were found.")
         return
 
@@ -303,7 +279,6 @@ def show_extremes(data):
 
 def show_average(data):
     # Owner: Carly
-    earthquakes = get_earthquakes(data)
     average = average_magnitude(data)
 
     if average is None:
@@ -328,10 +303,7 @@ def show_menu():
 
 
 def get_choice():
-<<<<<<< HEAD
     """Prompt the user until they enter a valid menu number, logging invalid entries."""
-=======
->>>>>>> 4564e4a027f4bb8aff688fed759c6cc19b8ba273
     while True:
         raw = input(f"Enter choice (0-{len(OPTIONS)}): ").strip()
 
@@ -339,13 +311,9 @@ def get_choice():
             choice = int(raw)
             if 0 <= choice <= len(OPTIONS):
                 return choice
-<<<<<<< HEAD
+
         log_activity("Invalid choice: " + raw)
         print(f"Invalid input. Please enter a number between 0 and {len(OPTIONS)}.")
-=======
-
-        print("Please enter a valid menu number.")
->>>>>>> 4564e4a027f4bb8aff688fed759c6cc19b8ba273
 
 
 def pause():
@@ -357,54 +325,17 @@ def confirm_quit():
     return answer in ("y", "yes")
 
 
-<<<<<<< HEAD
-def show_count(response):
-    # Owner: Ava
-    print("[stub] Will show total count of earthquakes.")
-
-
-def list_all(response):
-    # Owner: Ava
-    print("[stub] Will list all earthquake locations/titles.")
-
-
-def search_items(response):
-    # Owner: Carly
-    keyword = input("Enter keyword to search: ").strip()
-    log_activity("Searched earthquakes for: " + keyword)
-    print(f"[stub] Will search earthquakes for keyword: {keyword}")
-
-
-def filter_items(response):
-    # Owner: Carly
-    print("[stub] Will filter earthquakes by category/magnitude.")
-
-
-def show_extremes(response):
-    # Owner: Carly
-    print("[stub] Will show strongest/weakest earthquake.")
-
-
-def main():
-    data = get_data()
-    log_activity("Program started")
-=======
 # MAIN PROGRAM
 
 def main():
-    params1 = {"format": "geojson", "limit": 20}
-    params2 = {"format": "geojson", "minmagnitude": 6, "limit": 5}
+    params = {"format": "geojson", "limit": 20}
+    data = get_data(params)
 
-    response = get_data(params1)
-    high_magnitude_data = get_data(params2)
-
-    if response is None:
+    if data is None:
         print("Could not retrieve earthquake data.")
         return
 
-    if high_magnitude_data is None:
-        high_magnitude_data = {"features": []}
->>>>>>> 4564e4a027f4bb8aff688fed759c6cc19b8ba273
+    log_activity("Program started")
 
     while True:
         show_menu()
@@ -415,12 +346,9 @@ def main():
                 log_activity("Program ended")
                 print("Goodbye!")
                 break
-<<<<<<< HEAD
             else:
                 log_activity("Cancelled quit")
-=======
 
->>>>>>> 4564e4a027f4bb8aff688fed759c6cc19b8ba273
         elif choice == 1:
             log_activity("Option 1: Show total number of earthquakes")
             show_count(data)
@@ -442,15 +370,16 @@ def main():
             pause()
 
         elif choice == 5:
-<<<<<<< HEAD
             log_activity("Option 5: Show strongest/weakest earthquake")
             show_extremes(data)
             pause()
+
         elif choice == 6:
             log_activity("Viewed the log")
             print("\n--- Activity Log ---")
             print(read_log())
             pause()
+
         elif choice == 7:
             clear_log()
             log_activity("Cleared the log")
@@ -460,14 +389,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-=======
-            show_extremes(high_magnitude_data)
-            pause()
-
-        elif choice == 6:
-            show_average(response)
-            pause()
-
-
-main()
->>>>>>> 4564e4a027f4bb8aff688fed759c6cc19b8ba273
