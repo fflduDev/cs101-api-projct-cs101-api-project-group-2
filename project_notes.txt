@@ -67,3 +67,38 @@ lists
 
 Checkpoint 3:
 
+
+
+
+
+
+
+
+
+# AI Code Review Reflection
+
+**1. MOST USEFUL CHANGE**
+
+Fixing the crash when an earthquake had no magnitude. We tested it and found that `get_mag()` needed to check for `None`.
+
+**2. WHEN AI WAS WRONG**
+
+Some suggestions were unnecessary because our code already worked, and we wanted to stick to what we learned in class.
+
+**3. DUMB VS GOOD**
+
+The good prompt gave us more specific suggestions, tests, and explanations instead of general feedback.
+
+**4. FILE I/O**
+
+- `"a"` = Adds to the end of a file.
+- `"r"` = Reads a file.
+- `"w"` = Writes to a file and replaces its contents.
+
+**5. HOW COULD THIS HELP?**
+
+It could help in other programming classes, future projects, and jobs by catching errors before submitting work.
+
+**6. YOUR TEAM**
+
+My teammate helped catch merge conflicts in `project.py` and `activity_log.txt` when combining our changes.
